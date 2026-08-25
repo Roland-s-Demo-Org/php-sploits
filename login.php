@@ -15,7 +15,7 @@ if($_SERVER['REQUEST_METHOD'] == "POST") {
         }
         else {
             echo 'Success, you authed! <br>';
-            echo 'SQL Used: ' . $authSQL;
+            echo 'SQL Used: ' . htmlentities($authSQL, ENT_QUOTES);
             $_SESSION['authed'] = true;
             $_SESSION['userid'] = $authed[0][0];
             $_SESSION['username'] = $authed[0][1];
