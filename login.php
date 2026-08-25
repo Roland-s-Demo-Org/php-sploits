@@ -4,8 +4,14 @@ require_once 'dbfuncs.php';
 
 if($_SERVER['REQUEST_METHOD'] == "POST") {
     if(!empty($_REQUEST['username']) && !empty($_REQUEST['password'])) {
+        if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['username'])) {
+            die('Invalid input');
+        }
+        if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['password'])) {
+            die('Invalid input');
+        }
         $authSQL = "select * from users where username = '" . $_REQUEST['username'] .
-           "' and password = '" . $_REQUEST['password'] . "'"; 
+           "' and password = '" . $_REQUEST['password'] . "'";
         $authed = getSelect($authSQL);
 
         if(!$authed) {

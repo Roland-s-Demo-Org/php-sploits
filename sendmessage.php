@@ -5,6 +5,15 @@ require_once 'dbfuncs.php';
 if($_SERVER['REQUEST_METHOD'] == "POST") {
     if(!empty($_REQUEST['user']) && !empty($_REQUEST['subject'])
         && !empty($_REQUEST['message'])) {
+        if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['user'])) {
+            die('Invalid input');
+        }
+        if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['subject'])) {
+            die('Invalid input');
+        }
+        if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['message'])) {
+            die('Invalid input');
+        }
         $msgSQL = "insert into messages(user_id, subject, message) values('" . 
                     $_REQUEST['user'] . "','" . $_REQUEST['subject'] . "','"
                     . $_REQUEST['message'] . "')";
