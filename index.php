@@ -8,10 +8,16 @@ $getId    = $_REQUEST["id"];
 // ' UNION SELECT 1,1,1,1,LOAD_FILE('/etc/passwd'),'1
 
 if(!empty($getUser)) {
+	if (!preg_match('/^[a-zA-Z0-9_]+$/', $getUser)) {
+		die('Invalid input');
+	}
 	$query   = "select * from users where username = '" . $getUser . "'";
 	$results = getSelect($query);
 }
 elseif(!empty($getId)) {
+	if (!preg_match('/^[a-zA-Z0-9_]+$/', $getId)) {
+		die('Invalid input');
+	}
 	$query   = "select * from users where id = " . $getId;
 	$results = getSelect($query);
 }

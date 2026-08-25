@@ -9,6 +9,19 @@ if(!empty($_SESSION['authed']) && $_SESSION['authed'] === true) {
             if(!empty($_REQUEST['firstname']) && !empty($_REQUEST['surname'])
                 && !empty($_REQUEST['email'])) {
 
+                if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['firstname'])) {
+                    die('Invalid input');
+                }
+                if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['surname'])) {
+                    die('Invalid input');
+                }
+                if (!preg_match('/^[a-zA-Z0-9_]+$/', $_REQUEST['email'])) {
+                    die('Invalid input');
+                }
+                if (!preg_match('/^[a-zA-Z0-9_]+$/', $_SESSION['userid'])) {
+                    die('Invalid input');
+                }
+
                 $updateSQL = "update users set firstname = '" . $_REQUEST['firstname']
                             . "', surname = '" . $_REQUEST['surname'] . "', email='" .
                             $_REQUEST['email'] . "' where id = " .  $_SESSION['userid'];
