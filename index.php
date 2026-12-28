@@ -16,7 +16,7 @@ elseif(!empty($getId)) {
 	$results = getSelect($query);
 }
 
-echo $query . "<br>";
+echo htmlentities($query, ENT_QUOTES) . "<br>";
 
 if(!$results) {
     echo "Unable to find users: " . $_GET["username"];
@@ -24,7 +24,7 @@ if(!$results) {
 else {
     foreach($results as $row) {
         echo "User found: <br>";
-        echo "<b>Id:</b> " . $row[0] . "<br>";
+        echo "<b>Id:</b> " . htmlentities($row[0], ENT_QUOTES) . "<br>";
         echo "<b>Username: </b>" . $row[1] . "<br>";
         echo "<b>Password: </b>" . $row[2] . "<br>";
         echo "<b>Firstname: </b>" . $row[3] . "<br>";
